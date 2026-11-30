@@ -4,6 +4,7 @@ extends Node
 signal health_changed(player_id: int, current_hp: float, max_hp: float)
 signal stamina_changed(player_id: int, current_stamina: float, max_stamina: float)
 signal crowd_hype_changed(current_hype: float, max_hype: float)
+signal fighter_attack_started(attacker_id: int, attack_type: String)
 
 # Round & Timer Signals (Emitted by HUD / MatchManager)
 signal round_timer_updated(seconds_left: int)

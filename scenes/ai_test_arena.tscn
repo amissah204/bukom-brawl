@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b1q0vqfi3llo"]
+
+[ext_resource type="Script" uid="uid://dli7rrv0aadkc" path="res://scenes/ai_test_arena.gd" id="1_ygte6"]
+[ext_resource type="PackedScene" uid="uid://c8dt217lusjob" path="res://ui/hud.tscn" id="2_73ao3"]
+[ext_resource type="Script" uid="uid://bhdxbym7vs2am" path="res://systems/ai_controller.gd" id="3_js4an"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5x1o5"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jon83"]
+material = SubResource("StandardMaterial3D_5x1o5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omoda"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1tbg8"]
+material = SubResource("StandardMaterial3D_omoda")
+
+[node name="AITestArena" type="Node3D" unique_id=328157476]
+script = ExtResource("1_ygte6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1671793620]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0.82765055)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2018455788]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 2.5, 5.5)
+
+[node name="HUD" parent="." unique_id=1121828778 instance=ExtResource("2_73ao3")]
+
+[node name="Player1Dummy" type="Node3D" parent="." unique_id=1972303067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player1Dummy" unique_id=1553526441]
+mesh = SubResource("CapsuleMesh_jon83")
+
+[node name="AIBoxerDummy" type="Node3D" parent="." unique_id=124160043]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AIBoxerDummy" unique_id=278008467]
+mesh = SubResource("CapsuleMesh_1tbg8")
+
+[node name="AIController" type="Node" parent="." unique_id=192025159 node_paths=PackedStringArray("self_fighter", "target_fighter")]
+script = ExtResource("3_js4an")
+self_fighter = NodePath("../AIBoxerDummy")
+target_fighter = NodePath("../Player1Dummy")
