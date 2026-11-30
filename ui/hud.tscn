@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c8dt217lusjob"]
 
+[ext_resource type="Script" uid="uid://ck5lemjt1i7al" path="res://ui/hud.gd" id="1_rbyyf"]
+
 [node name="HUD" type="Control" unique_id=1121828778]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,107 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_rbyyf")
+
+[node name="RoundTimer" type="Timer" parent="." unique_id=1090871162]
+
+[node name="TopMargin" type="MarginContainer" parent="." unique_id=120240477]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MainRow" type="HBoxContainer" parent="TopMargin" unique_id=1425315443]
+layout_mode = 2
+
+[node name="P1Container" type="VBoxContainer" parent="TopMargin/MainRow" unique_id=1897917522]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="P1Name" type="Label" parent="TopMargin/MainRow/P1Container" unique_id=1736514813]
+layout_mode = 2
+text = "BUKOM BOMBER"
+
+[node name="P1HealthBar" type="ProgressBar" parent="TopMargin/MainRow/P1Container" unique_id=1044862263]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="P1StaminaBar" type="ProgressBar" parent="TopMargin/MainRow/P1Container" unique_id=995032501]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="CenterBox" type="VBoxContainer" parent="TopMargin/MainRow" unique_id=951534125]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="RoundLabel" type="Label" parent="TopMargin/MainRow/CenterBox" unique_id=659127653]
+layout_mode = 2
+text = "ROUND 1"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="TopMargin/MainRow/CenterBox" unique_id=389695554]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "60"
+horizontal_alignment = 1
+
+[node name="P2Container" type="VBoxContainer" parent="TopMargin/MainRow" unique_id=2026622006]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="P2Name" type="Label" parent="TopMargin/MainRow/P2Container" unique_id=1498534362]
+layout_mode = 2
+text = "JAMESTOWN VIPER"
+horizontal_alignment = 2
+
+[node name="P2HealthBar" type="ProgressBar" parent="TopMargin/MainRow/P2Container" unique_id=2113566832]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="P2StaminaBar" type="ProgressBar" parent="TopMargin/MainRow/P2Container" unique_id=496093433]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="BottomMargin" type="MarginContainer" parent="." unique_id=718831129]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HypeBox" type="VBoxContainer" parent="BottomMargin" unique_id=736904396]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HypeLabel" type="Label" parent="BottomMargin/HypeBox" unique_id=131143410]
+layout_mode = 2
+text = "BUKOM CROWD HYPE"
+horizontal_alignment = 1
+
+[node name="CrowdHypeBar" type="ProgressBar" parent="BottomMargin/HypeBox" unique_id=1516895652]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+show_percentage = false
