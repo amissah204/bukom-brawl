@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://daxrlsq6gn860"]
+
+[ext_resource type="Script" uid="uid://tykad0mgw8po" path="res://scripts/fighter_controller.gd" id="1_af5ne"]
+[ext_resource type="Script" uid="uid://byyprvjfmk6fe" path="res://scripts/hitbox.gd" id="2_fekug"]
+[ext_resource type="Script" uid="uid://dp5pamqx1k1tt" path="res://scripts/hurtbox.gd" id="3_72kmj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_66ima"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_66ima"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_66ima"]
+size = Vector3(0.15, 0.15, 0.25)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_66ima"]
+radius = 0.22
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_urh0r"]
+radius = 0.32
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_urh0r"]
+radius = 0.38
+height = 1.8
+
+[node name="fighter" type="CharacterBody3D" unique_id=2117560909]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_af5ne")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="." unique_id=1606161624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_66ima")
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=229883322]
+
+[node name="PlaceholderMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=1952431832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_66ima")
+
+[node name="NoseIndicator" type="MeshInstance3D" parent="VisualPivot" unique_id=1246904000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.38)
+mesh = SubResource("BoxMesh_66ima")
+
+[node name="HitboxPivot" type="Node3D" parent="VisualPivot" unique_id=989338567]
+
+[node name="JabHitbox" type="Area3D" parent="VisualPivot/HitboxPivot" unique_id=816225495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.25, -0.75)
+collision_layer = 4
+collision_mask = 8
+monitorable = false
+script = ExtResource("2_fekug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/HitboxPivot/JabHitbox" unique_id=415371644]
+shape = SubResource("SphereShape3D_66ima")
+
+[node name="HookHitbox" type="Area3D" parent="VisualPivot/HitboxPivot" unique_id=1723654381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.25, -0.65)
+collision_layer = 4
+collision_mask = 8
+monitoring = false
+script = ExtResource("2_fekug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualPivot/HitboxPivot/HookHitbox" unique_id=1378154106]
+shape = SubResource("SphereShape3D_urh0r")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1098421253]
+collision_layer = 8
+collision_mask = 0
+monitorable = false
+script = ExtResource("3_72kmj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1083721705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_urh0r")

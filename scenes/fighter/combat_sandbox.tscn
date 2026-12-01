@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dbkuy6b7ctd3l"]
+
+[ext_resource type="PackedScene" uid="uid://daxrlsq6gn860" path="res://scenes/fighter/fighter.tscn" id="1_frj0q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_66ima"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2h6ec"]
+size = Vector3(10, 0.5, 10)
+
+[node name="CombatSandbox" type="Node3D" unique_id=509166103]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1236300250]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=878722624]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, 0.3746066, 0, -0.3746066, 0.92718387, 0, 3.2, 5.5)
+
+[node name="RingFloor" type="StaticBody3D" parent="." unique_id=170531776]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RingFloor" unique_id=1898571088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_66ima")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RingFloor/CollisionShape3D" unique_id=1931095938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_2h6ec")
+
+[node name="PlayerFifhter" parent="RingFloor" unique_id=2117560909 node_paths=PackedStringArray("opponent") instance=ExtResource("1_frj0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+opponent = NodePath("../DummyFighter")
+
+[node name="DummyFighter" parent="RingFloor" unique_id=1709249957 node_paths=PackedStringArray("opponent") instance=ExtResource("1_frj0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+is_player_controlled = false
+opponent = NodePath("../PlayerFifhter")
